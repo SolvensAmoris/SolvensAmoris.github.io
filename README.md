@@ -44,7 +44,7 @@ Principios de trabajo:
 
 ## Proyectos principales
 
-El hub presenta cuatro entradas como mapa de lectura. Los repositorios siguientes amplían ese mapa hacia líneas de investigación y herramientas específicas.
+El hub interactivo presenta cinco entradas: fundamentos, ejecución, límites materiales, representación científica y defensa ontológica. El README amplía ese mapa hacia líneas de investigación y herramientas específicas.
 
 ### 1. Fundamentos, error y discrepancia
 
@@ -85,6 +85,24 @@ El hub presenta cuatro entradas como mapa de lectura. Los repositorios siguiente
 | [Emantergia](https://github.com/SolvensAmoris/emantergia) | Investigación sobre sistemas por fases, recurrencia, precedencia y estructuras de dependencia. |
 | [NEURIA](https://github.com/SolvensAmoris) | Línea de exploración conceptual sobre inteligencia, representación y sistemas. Consultar el perfil para los desarrollos públicos disponibles. |
 
+
+### 6. Defensa ontológica y seguridad de sistemas
+
+| Proyecto | Descripción |
+|---|---|
+| [StarkCore HRI · CA-002](https://github.com/SolvensAmoris/starkcore-hri) | Línea de defensa semántica frente a fallos de confianza en límites de integración y CI/CD. El repositorio documenta una distinción concreta entre tags ligeros y mutables (`E==H`) y tags anotados e inmutables (`EI=H`), comprobada mediante inspección del tipo de objeto Git. El objetivo es no confundir la validez de una referencia o estado con la identidad e integridad del objeto al que se atribuye. |
+
+El hub destaca esta línea como **STARKCORE C4-002**, bajo el rótulo *Defense-Grade Ontological Firewall*, y la formula alrededor de la **Falacia de Identidad Mutable**. Su distinción central es:
+
+`REP ≠ STATE ≠ AGENCY`
+
+La tarjeta del hub también enlaza materiales de publicación y reporta los siguientes valores para el caso: **R² = 0.99, n = 1,000, 782 objetos y 412 contribuciones**. Se conservan aquí como cifras comunicadas en la presentación del proyecto, no como una validación independiente de su método, conjunto de datos o interpretación. Para evaluar su alcance deben consultarse los artefactos, el protocolo y los documentos enlazados:
+
+- [Registro DOI en Zenodo](https://doi.org/10.5281/zenodo.23654825)
+- [Documento en SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671478)
+- [Repositorio StarkCore HRI / CA-002](https://github.com/SolvensAmoris/starkcore-hri)
+
+
 ---
 
 ## Arquitectura conceptual
@@ -93,7 +111,7 @@ Las líneas anteriores pueden leerse como capas relacionadas, sin asumir que tod
 
 - **Fundamentos:** estudiar error, discrepancia, relaciones y límites de inferencia.
 - **Método:** diseñar experimentos, registrar condiciones y evaluar resultados.
-- **Integridad y autorización:** establecer qué puede aceptarse, cuándo y bajo qué evidencia.
+- **Integridad, identidad y autorización:** comprobar referencias y objetos, y establecer qué puede aceptarse, cuándo y bajo qué evidencia.
 - **Alcance material:** impedir que una simulación o representación se presente como demostración física.
 - **Comunicación:** hacer visibles los supuestos, transformaciones y límites de cada representación.
 
