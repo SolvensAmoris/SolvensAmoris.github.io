@@ -12,6 +12,7 @@
             --magenta: #ff00ea;
             --yellow: #ffea00;
             --green: #00ff88;
+            --red: #ff3333;
             --text: #e0e0e0;
         }
 
@@ -55,7 +56,6 @@
             position: relative;
         }
 
-        /* Estilos para hacer los nodos enlaces */
         .node-link {
             text-decoration: none;
             color: inherit;
@@ -90,7 +90,7 @@
             font-size: 0.95rem;
             line-height: 1.6;
             color: #aaa;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         .action-text {
@@ -99,6 +99,8 @@
             letter-spacing: 1px;
             opacity: 0.6;
             transition: opacity 0.3s ease;
+            display: block;
+            margin-top: 1rem;
         }
 
         .node-link:hover .action-text {
@@ -115,7 +117,6 @@
             background: rgba(255,255,255,0.05);
         }
 
-        /* Conectores */
         .connector {
             width: 2px;
             height: 50px;
@@ -141,7 +142,7 @@
             100% { top: 100%; opacity: 0; }
         }
 
-        /* Estilos específicos por capa */
+        /* Estilos por capa */
         .layer-theory .node { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.1); }
         .layer-theory h2 { color: var(--cyan); }
         .layer-theory .tag { color: var(--cyan); }
@@ -162,6 +163,44 @@
         .layer-gaia .tag { color: var(--green); }
         .layer-gaia:hover .node { box-shadow: 0 0 30px rgba(0, 255, 136, 0.3); border-color: #fff; }
 
+        /* Capa de Seguridad / Defensa */
+        .layer-defense .node { 
+            border-color: var(--red); 
+            box-shadow: inset 0 0 20px rgba(255, 51, 51, 0.05), 0 0 20px rgba(255, 51, 51, 0.1); 
+            background: rgba(20, 5, 5, 0.8);
+        }
+        .layer-defense h2 { color: var(--red); }
+        .layer-defense .tag { color: var(--red); border: 1px solid rgba(255,51,51,0.3); }
+        .layer-defense:hover .node { box-shadow: inset 0 0 30px rgba(255, 51, 51, 0.1), 0 0 30px rgba(255, 51, 51, 0.3); border-color: #fff; }
+
+        .equation {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+            padding: 10px;
+            background: rgba(0,0,0,0.5);
+            border-left: 3px solid var(--red);
+            display: inline-block;
+        }
+
+        .equation span.rep { color: #aaa; }
+        .equation span.state { color: var(--yellow); }
+        .equation span.agency { color: var(--red); font-weight: bold; }
+
+        .pub-links {
+            margin-top: 1rem;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+        }
+        .pub-links a {
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px dotted var(--red);
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+        .pub-links a:hover { color: var(--red); }
+
         .footer {
             margin-top: 4rem;
             padding: 2rem;
@@ -180,7 +219,7 @@
 <body>
 
     <div class="header">
-        StarkCore Labs // Ecosistema Epistemológico // v1.1
+        StarkCore Labs // Ecosistema Epistemológico // v1.2
     </div>
 
     <div class="hud-container">
@@ -221,13 +260,40 @@
 
         <div class="connector" style="background: var(--green); opacity: 0.3;"></div>
 
-        <!-- CAPA 4: CASO DE ESTUDIO (GAIA) -->
-        <a href="https://github.com/SolvensAmoris/gaia-estrellas-que-bailan" target="_blank" class="node-link layer-gaia">
+        <!-- CAPA 4: VITRINA PEDAGÓGICA -->
+        <a href="https://solvensamoris.github.io/gaia-estrellas-que-bailan/" target="_blank" class="node-link layer-gaia">
             <div class="node">
                 <span class="tag">[VITRINA PEDAGÓGICA / CASO DE ESTUDIO]</span>
                 <h2>gaia-estrellas-que-bailan</h2>
-                <p>Laboratorio de transparencia sobre datos de Gaia DR4. Un caso interactivo para auditar una representación científica: qué se conserva, qué se transforma y qué se deja fuera. La honestidad del mapa está en que sus reglas puedan leerse.</p>
+                <p>Laboratorio de transparencia sobre datos de Gaia DR4. Un caso interactivo para auditar una representación científica: qué se conserva, qué se transforma y qué se deja fuera.</p>
                 <div class="action-text">[ VER CASO INTERACTIVO ↗ ]</div>
+            </div>
+        </a>
+
+        <!-- SEPARADOR DE SEGURIDAD -->
+        <div class="connector" style="height: 80px; background: repeating-linear-gradient(to bottom, transparent, transparent 5px, var(--red) 5px, var(--red) 10px); opacity: 0.5;"></div>
+
+        <!-- CAPA 5: DEFENSA (STARKCORE C4-002) -->
+        <a href="https://github.com/SolvensAmoris/starkcore-hri" target="_blank" class="node-link layer-defense">
+            <div class="node">
+                <span class="tag">[DEFENSE-GRADE ONTOLOGICAL FIREWALL]</span>
+                <h2>STARKCORE C4-002</h2>
+                <p><strong>La Falacia de Identidad Mutable.</strong> La mayoría de los firewalls CI/CD validan ESTADO, ninguno valida IDENTIDAD.</p>
+                
+                <div class="equation">
+                    <span class="rep">REP</span> ≠ <span class="state">STATE</span> ≠ <span class="agency">AGENCY</span>
+                </div>
+
+                <p style="font-size: 0.85rem; color: #888;">
+                    <em>Evidencia verificable:</em> R²=0.99 | n=1000 | 782 objetos | 412 contribuciones.
+                </p>
+
+                <div class="pub-links">
+                    <a href="https://doi.org/10.5281/zenodo.23654825" target="_blank">[ DOI ZENODO ]</a>
+                    <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671478" target="_blank">[ SSRN ]</a>
+                </div>
+
+                <div class="action-text">[ ACCEDER AL REPOSITORIO HRI ↗ ]</div>
             </div>
         </a>
 
