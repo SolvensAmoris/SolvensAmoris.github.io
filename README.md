@@ -11,6 +11,28 @@
 
 Este repositorio reúne el hub público y el mapa de proyectos de investigación, desarrollo y comunicación científica de Solvens Amoris. No es una colección de iniciativas inconexas: es un espacio para explorar preguntas comunes sobre representación, evidencia, error, causalidad, sistemas, autorización y los límites entre modelos y realidad.
 
+## Contrato de lectura
+
+Este trabajo no solicita adhesión previa a una doctrina ni presenta sus marcos como soluciones universales. Propone arquitecturas de análisis e investigación cuyas distinciones deben poder examinarse, discutirse y ponerse a prueba. El lector no necesita adoptar el vocabulario del proyecto como una creencia; sí necesita atender a las definiciones y condiciones bajo las cuales cada término se utiliza.
+
+La distinción entre **representación, estado y agencia** no es un recurso retórico ni una simplificación intercambiable. Es una separación que el marco procura conservar. Una representación es aquello mediante lo cual se describe, modela o comunica un fenómeno; no es por ello el estado del fenómeno representado. El estado corresponde a la configuración del sistema bajo condiciones determinadas. La agencia concierne a la capacidad de intervenir o producir cambios. Las relaciones entre estas categorías deben establecerse en cada contexto, no suponerse por semejanza verbal.
+
+### Condiciones para examinar el marco
+
+1. **No confundir descripción con realidad descrita.** Los modelos, datos, símbolos y resultados son representaciones o registros con condiciones de producción. Su existencia no demuestra automáticamente que aquello que representan exista o se comporte del mismo modo.
+2. **Examinar los conceptos en sus propios términos, sin inmunizarlos.** La terminología específica se introduce cuando se necesita preservar una distinción. Cada término debe contar con una definición, un alcance y relaciones explícitas con los demás conceptos. Su origen autoral no lo exime de crítica.
+3. **Separar evidencia, inferencia y decisión.** Una observación o un registro puede respaldar una afirmación; no la convierte por sí solo en demostración ni autoriza automáticamente una acción.
+4. **Delimitar lo que cada resultado permite concluir.** Cada módulo debe explicitar, en la medida que corresponda, sus datos, supuestos, método, condiciones, incertidumbres y límites. Lo no demostrado permanece sin demostrar.
+5. **Aceptar la posibilidad de fallo.** Las categorías y arquitecturas aquí propuestas también son objetos de examen. Pueden resultar insuficientes, requerir revisión o no aplicar a un caso determinado.
+
+### Sobre la terminología
+
+Términos como *Entrelumbre*, *Verbalba* y *emantergia* pertenecen al vocabulario conceptual desarrollado en esta investigación. No se presentan como adornos ni como palabras que el lector deba aceptar por autoridad. Su función y necesidad deben justificarse en el uso: qué distinción conservan, qué relaciones permiten describir y qué confusión evitan. Cuando exista una equivalencia parcial con vocabulario establecido, podrá señalarse; cuando la traducción pierda una distinción relevante, esa pérdida deberá explicitarse en lugar de forzar una sustitución.
+
+La exposición puede ofrecer explicaciones, ejemplos y correspondencias con disciplinas existentes para facilitar la lectura. Esa traducción es una vía de acceso, no una modificación de la representación ni una renuncia a sus distinciones.
+
+**El criterio de evaluación no es la familiaridad del vocabulario, sino la claridad de sus definiciones, la consistencia de sus relaciones y la posibilidad de examinar sus consecuencias.** El marco no pide confianza: expone sus condiciones para que puedan ser revisadas.
+
 > **Una representación no es el estado que representa. Un resultado no es, por sí mismo, una demostración.**
 
 🌐 **Hub interactivo:** https://solvensamoris.github.io/  
