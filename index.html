@@ -11,6 +11,7 @@
             --cyan: #00f0ff;
             --magenta: #ff00ea;
             --yellow: #ffea00;
+            --green: #00ff88;
             --text: #e0e0e0;
         }
 
@@ -49,27 +50,33 @@
             flex-direction: column;
             align-items: center;
             width: 100%;
-            max-width: 900px;
-            padding: 0 2rem;
+            max-width: 800px;
+            padding: 0 1rem;
             position: relative;
         }
 
-        /* Nodos del diagrama */
+        /* Estilos para hacer los nodos enlaces */
+        .node-link {
+            text-decoration: none;
+            color: inherit;
+            width: 100%;
+            max-width: 600px;
+            display: block;
+        }
+
         .node {
             background: rgba(10, 15, 30, 0.8);
             border: 1px solid;
             padding: 2rem;
-            width: 100%;
-            max-width: 600px;
             border-radius: 8px;
             backdrop-filter: blur(10px);
             position: relative;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: crosshair;
+            cursor: pointer;
         }
 
-        .node:hover {
-            transform: scale(1.02);
+        .node-link:hover .node {
+            transform: scale(1.02) translateY(-5px);
         }
 
         .node h2 {
@@ -83,6 +90,19 @@
             font-size: 0.95rem;
             line-height: 1.6;
             color: #aaa;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .node-link:hover .action-text {
+            opacity: 1;
         }
 
         .tag {
@@ -98,7 +118,7 @@
         /* Conectores */
         .connector {
             width: 2px;
-            height: 60px;
+            height: 50px;
             background: rgba(255, 255, 255, 0.1);
             position: relative;
             margin: 10px 0;
@@ -122,23 +142,28 @@
         }
 
         /* Estilos específicos por capa */
-        .layer-theory { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.1); }
+        .layer-theory .node { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.1); }
         .layer-theory h2 { color: var(--cyan); }
         .layer-theory .tag { color: var(--cyan); }
-        .layer-theory:hover { box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); }
+        .layer-theory:hover .node { box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); border-color: #fff;}
 
-        .layer-engine { border-color: var(--magenta); box-shadow: 0 0 20px rgba(255, 0, 234, 0.1); }
+        .layer-engine .node { border-color: var(--magenta); box-shadow: 0 0 20px rgba(255, 0, 234, 0.1); }
         .layer-engine h2 { color: var(--magenta); }
         .layer-engine .tag { color: var(--magenta); }
-        .layer-engine:hover { box-shadow: 0 0 30px rgba(255, 0, 234, 0.3); }
+        .layer-engine:hover .node { box-shadow: 0 0 30px rgba(255, 0, 234, 0.3); border-color: #fff; }
 
-        .layer-material { border-color: var(--yellow); box-shadow: 0 0 20px rgba(255, 234, 0, 0.1); }
+        .layer-material .node { border-color: var(--yellow); box-shadow: 0 0 20px rgba(255, 234, 0, 0.1); }
         .layer-material h2 { color: var(--yellow); }
         .layer-material .tag { color: var(--yellow); }
-        .layer-material:hover { box-shadow: 0 0 30px rgba(255, 234, 0, 0.3); }
+        .layer-material:hover .node { box-shadow: 0 0 30px rgba(255, 234, 0, 0.3); border-color: #fff; }
+
+        .layer-gaia .node { border-color: var(--green); box-shadow: 0 0 20px rgba(0, 255, 136, 0.1); }
+        .layer-gaia h2 { color: var(--green); }
+        .layer-gaia .tag { color: var(--green); }
+        .layer-gaia:hover .node { box-shadow: 0 0 30px rgba(0, 255, 136, 0.3); border-color: #fff; }
 
         .footer {
-            margin-top: auto;
+            margin-top: 4rem;
             padding: 2rem;
             font-family: 'Share Tech Mono', monospace;
             font-size: 0.7rem;
@@ -155,35 +180,56 @@
 <body>
 
     <div class="header">
-        StarkCore Labs // Ecosistema Epistemológico // v1.0
+        StarkCore Labs // Ecosistema Epistemológico // v1.1
     </div>
 
     <div class="hud-container">
 
         <!-- CAPA 1: TEORÍA -->
-        <div class="node layer-theory">
-            <span class="tag">[FILTRO EPISTEMOLÓGICO]</span>
-            <h2>error-mathematics</h2>
-            <p>Trata el error y la discrepancia como objetos primarios. Define las transformaciones relacionales y el Puente Da Vinci para ensamblar verdades independientes sin asumir identidad de los fenómenos.</p>
-        </div>
+        <a href="https://github.com/SolvensAmoris/error-mathematics" target="_blank" class="node-link layer-theory">
+            <div class="node">
+                <span class="tag">[FILTRO EPISTEMOLÓGICO]</span>
+                <h2>error-mathematics</h2>
+                <p>Trata el error y la discrepancia como objetos primarios. Define las transformaciones relacionales y el Puente Da Vinci para ensamblar verdades independientes sin asumir identidad de los fenómenos.</p>
+                <div class="action-text">[ ACCEDER AL REPOSITORIO ↗ ]</div>
+            </div>
+        </a>
 
         <div class="connector"></div>
 
         <!-- CAPA 2: EJECUCIÓN -->
-        <div class="node layer-engine">
-            <span class="tag">[NÚCLEO DE EJECUCIÓN Y AUDITORÍA]</span>
-            <h2>criptocromo | ATANOR Ω</h2>
-            <p>Motor de realidad por fases (DAG sin reloj global). Ejecuta el flujo: Principio → Operador → Mecanismo → Comportamiento. Exige pre-registro (AT-001, AT-002) y separa la observación de la inferencia.</p>
-        </div>
+        <a href="https://github.com/SolvensAmoris/criptocromo" target="_blank" class="node-link layer-engine">
+            <div class="node">
+                <span class="tag">[NÚCLEO DE EJECUCIÓN Y AUDITORÍA]</span>
+                <h2>criptocromo | ATANOR Ω</h2>
+                <p>Motor de realidad por fases (DAG sin reloj global). Ejecuta el flujo: Principio → Operador → Mecanismo → Comportamiento. Exige pre-registro y separa la observación de la inferencia.</p>
+                <div class="action-text">[ ACCEDER AL REPOSITORIO ↗ ]</div>
+            </div>
+        </a>
 
         <div class="connector"></div>
 
         <!-- CAPA 3: LÍMITE FÍSICO -->
-        <div class="node layer-material">
-            <span class="tag">[EL TERRITORIO MATERIAL]</span>
-            <h2>chip-4-elementos</h2>
-            <p>Aplica el contrato de alcance epistemológico: NO EVIDENCE → NO ACCEPTANCE. Delimita que las simulaciones matemáticas sintéticas no constituyen evidencia de computación física (grafito, cristales, etc.).</p>
-        </div>
+        <a href="https://github.com/SolvensAmoris/chip-4-elementos" target="_blank" class="node-link layer-material">
+            <div class="node">
+                <span class="tag">[EL TERRITORIO MATERIAL]</span>
+                <h2>chip-4-elementos</h2>
+                <p>Aplica el contrato de alcance epistemológico: NO EVIDENCE → NO ACCEPTANCE. Delimita que las simulaciones matemáticas sintéticas no constituyen evidencia de computación física.</p>
+                <div class="action-text">[ ACCEDER AL REPOSITORIO ↗ ]</div>
+            </div>
+        </a>
+
+        <div class="connector" style="background: var(--green); opacity: 0.3;"></div>
+
+        <!-- CAPA 4: CASO DE ESTUDIO (GAIA) -->
+        <a href="https://github.com/SolvensAmoris/gaia-estrellas-que-bailan" target="_blank" class="node-link layer-gaia">
+            <div class="node">
+                <span class="tag">[VITRINA PEDAGÓGICA / CASO DE ESTUDIO]</span>
+                <h2>gaia-estrellas-que-bailan</h2>
+                <p>Laboratorio de transparencia sobre datos de Gaia DR4. Un caso interactivo para auditar una representación científica: qué se conserva, qué se transforma y qué se deja fuera. La honestidad del mapa está en que sus reglas puedan leerse.</p>
+                <div class="action-text">[ VER CASO INTERACTIVO ↗ ]</div>
+            </div>
+        </a>
 
     </div>
 
