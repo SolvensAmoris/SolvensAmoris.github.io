@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-002",
+  "author": {
+    "entity_id": "fixture-author",
+    "organization_id": "Synthetic Test Observatory",
+    "key_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "archive": "fixture://synthetic-archive",
+    "dataset_id": "SYNTHETIC-TV-002",
+    "instrument": "Synthetic Instrument",
+    "artifact": {
+      "filename": "TV-002.fits",
+      "media_type": "application/fits",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "traceability": {
+    "pipeline": "synthetic-pipeline",
+    "version": "1.0.0",
+    "commit": "fixture-commit",
+    "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calibration_refs": [
+      "fixture://calibration/1"
+    ],
+    "execution_log_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "claim": {
+    "text": "Synthetic spectroscopic redshift measurement for the target.",
+    "domain": "astronomy",
+    "subject_id": "SYNTH-GALAXY-02",
+    "measurand": "redshift",
+    "method": "synthetic NIRSpec-like spectroscopy",
+    "value": 2.34,
+    "uncertainty": 0.001,
+    "unit": "dimensionless",
+    "scope": "Demonstration measurement only."
+  },
+  "reproducibility": {
+    "status": "SUCCEEDED",
+    "report_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}
