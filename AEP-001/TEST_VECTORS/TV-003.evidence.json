@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-003",
+  "author": {
+    "entity_id": "fixture-author",
+    "organization_id": "Synthetic Test Observatory",
+    "key_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "archive": "fixture://synthetic-archive",
+    "dataset_id": "SYNTHETIC-TV-003",
+    "instrument": "Synthetic Instrument",
+    "artifact": {
+      "filename": "TV-003.fits",
+      "media_type": "application/fits",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "traceability": {
+    "pipeline": "synthetic-pipeline",
+    "version": "1.0.0",
+    "commit": "fixture-commit",
+    "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calibration_refs": [
+      "fixture://calibration/1"
+    ],
+    "execution_log_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "claim": {
+    "text": "Synthetic redshift measurement for hash-mismatch negative control.",
+    "domain": "astronomy",
+    "subject_id": "SYNTH-GALAXY-03",
+    "measurand": "redshift",
+    "method": "synthetic spectroscopy",
+    "value": 0.5,
+    "uncertainty": 0.01,
+    "unit": "dimensionless",
+    "scope": "Negative-control artifact."
+  },
+  "reproducibility": {
+    "status": "SUCCEEDED",
+    "report_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}
