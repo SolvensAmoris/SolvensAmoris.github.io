@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-001",
+  "evaluation_validity": "VALID",
+  "claim_verdict": "PARTIAL",
+  "checks": {
+    "input_schema": "PASS",
+    "artifact_integrity": "VERIFIED",
+    "source_binding": "VERIFIED",
+    "traceability": "PARTIAL",
+    "reproducibility": "NOT_ATTEMPTED",
+    "claim_domain": "IN_SCOPE",
+    "independence": "INDEPENDENT"
+  },
+  "reasons": [
+    "Provenance may be bounded, but traceability or independent reproduction remains incomplete."
+  ],
+  "evaluator": {
+    "entity_id": "fixture-evaluator",
+    "organization_id": "Independent Test Lab",
+    "software_version": "0.3.0-prototype"
+  }
+}
