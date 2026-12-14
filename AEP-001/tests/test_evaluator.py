@@ -57,6 +57,12 @@ class AuthenticatedEvaluatorTests(unittest.TestCase):
         env=self.signed(); trust=json.loads(json.dumps(self.trust)); trust["keys"]["test-key"]["status"]="REVOKED"
         with self.assertRaises(ValueError): verify_envelope(env,trust)
 
+    def test_wrong_evaluator_entity_rejected(self):
+        payload=self.signed()["payload"]
+        payload["evaluator"]["entity_id"]="forged-entity"
+        env=self.signed(payload)
+        with self.assertRaises(ValueError): verify_envelope(env,self.trust)
+
     def test_expired_context_rejected(self):
         p={"context_id":"expired","issued_at":"2020-01-01T00:00:00+00:00","expires_at":"2020-01-02T00:00:00+00:00",
           "evaluator":{"entity_id":"fixture-evaluator","organization_id":"Independent Test Lab"}}
