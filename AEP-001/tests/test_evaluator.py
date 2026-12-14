@@ -16,7 +16,7 @@ class AuthenticatedEvaluatorTests(unittest.TestCase):
     def setUpClass(cls):
         cls.private=Ed25519PrivateKey.generate()
         pub=cls.private.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)
-        cls.trust={"keys":{"test-key":{"status":"ACTIVE","organization_id":"Independent Test Lab",
+        cls.trust={"keys":{"test-key":{"status":"ACTIVE","organization_id":"Independent Test Lab","entity_id":"fixture-evaluator",
           "public_key_b64":base64.b64encode(pub).decode()}}}
 
     def signed(self, payload=None):
