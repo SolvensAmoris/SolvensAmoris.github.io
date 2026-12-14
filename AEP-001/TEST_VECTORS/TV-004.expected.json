@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-004",
+  "evaluation_validity": "VALID",
+  "claim_verdict": "UNDETERMINED",
+  "checks": {
+    "input_schema": "PASS",
+    "artifact_integrity": "UNVERIFIED",
+    "source_binding": "UNVERIFIED",
+    "traceability": "UNVERIFIED",
+    "reproducibility": "NOT_ATTEMPTED",
+    "claim_domain": "IN_SCOPE",
+    "independence": "UNKNOWN"
+  },
+  "reasons": [
+    "Artifact bytes or authoritative source binding were not independently verified."
+  ],
+  "evaluator": {
+    "entity_id": "fixture-evaluator",
+    "organization_id": "Independent Test Lab",
+    "software_version": "0.3.0-prototype"
+  }
+}
