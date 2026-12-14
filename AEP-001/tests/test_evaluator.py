@@ -21,12 +21,13 @@ class AuthenticatedEvaluatorTests(unittest.TestCase):
 
     def signed(self, payload=None):
         now=datetime.now(timezone.utc)
-        p=payload or {"context_id":"test-context-001","issued_at":(now-timedelta(seconds=5)).isoformat(),
-          "expires_at":(now+timedelta(minutes=5)).isoformat(),
-          "evaluator":{"entity_id":"fixture-evaluator","organization_id":"Independent Test Lab"},
+        p=dict(payload or {"evaluator":{"entity_id":"fixture-evaluator","organization_id":"Independent Test Lab"},
           "artifact":{"integrity":"VERIFIED","source_binding":"VERIFIED"},
           "traceability":"VERIFIED","reproducibility":"VERIFIED",
-          "identity":{"crypto_distinct":True,"organizational_independence":"INDEPENDENT"}}
+          "identity":{"crypto_distinct":True,"organizational_independence":"INDEPENDENT"}})
+        p.setdefault("context_id","test-context-001")
+        p.setdefault("issued_at",(now-timedelta(seconds=5)).isoformat())
+        p.setdefault("expires_at",(now+timedelta(minutes=5)).isoformat())
         sig=self.private.sign(canonical_bytes(p))
         return {"payload":p,"signature":{"algorithm":"Ed25519","key_id":"test-key","value_b64":base64.b64encode(sig).decode()}}
 
