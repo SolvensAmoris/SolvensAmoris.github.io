@@ -17,8 +17,11 @@ def verify_envelope(envelope, trust_store, now=None):
     entry = trust_store.get("keys", {}).get(key_id)
     if not entry or entry.get("status") != "ACTIVE":
         raise ValueError("Signing key is not trusted and active.")
-    if entry.get("organization_id") != payload.get("evaluator", {}).get("organization_id"):
+    evaluator = payload.get("evaluator", {})
+    if entry.get("organization_id") != evaluator.get("organization_id"):
         raise ValueError("Signer organization does not match evaluator organization.")
+    if entry.get("entity_id") != evaluator.get("entity_id"):
+        raise ValueError("Signing key is not bound to this evaluator entity.")
     try:
         pub = base64.b64decode(entry["public_key_b64"], validate=True)
         signature = base64.b64decode(sig["value_b64"], validate=True)
