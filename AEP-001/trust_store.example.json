@@ -1,0 +1,9 @@
+{
+  "keys": {
+    "REPLACE_WITH_OUT_OF_BAND_KEY_ID": {
+      "status": "REVOKED",
+      "organization_id": "REPLACE_WITH_VERIFIER_ORGANIZATION",
+      "public_key_b64": "REPLACE_WITH_BASE64_ED25519_PUBLIC_KEY"
+    }
+  }
+}
