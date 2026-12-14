@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-004",
+  "author": {
+    "entity_id": "fixture-author",
+    "organization_id": "Synthetic Test Observatory",
+    "key_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "archive": "unknown",
+    "dataset_id": "UNKNOWN",
+    "instrument": "Synthetic Instrument",
+    "artifact": {
+      "filename": "TV-004.fits",
+      "media_type": "application/fits",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "traceability": {
+    "pipeline": "synthetic-pipeline",
+    "version": "1.0.0",
+    "commit": "fixture-commit",
+    "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calibration_refs": [
+      "fixture://calibration/1"
+    ],
+    "execution_log_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "claim": {
+    "text": "A press image depicts a published astronomical image.",
+    "domain": "astronomy",
+    "subject_id": "UNKNOWN",
+    "measurand": "published-image-existence",
+    "method": "press-image inspection",
+    "value": 1,
+    "unit": "boolean",
+    "scope": "Only the existence of this published representation; no inference about raw observations."
+  },
+  "reproducibility": {
+    "status": "NOT_ATTEMPTED",
+    "report_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}
