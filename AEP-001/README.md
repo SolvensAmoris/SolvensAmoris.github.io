@@ -3,43 +3,40 @@
 **Astronomical Evidence Protocol · v0.3-draft**  
 **Status: CANDIDATE / NOT LOCKED**
 
-This directory contains the input/output contracts, evaluator specification, prototype and synthetic fixtures.
+## Components
 
-## Files
+- Separate evidence-input and evaluation-output schemas.
+- `evaluator.py` validates evidence, authenticates a detached Ed25519-signed verifier-context envelope, then evaluates the claim.
+- `verifier_context.py` checks signature, active trust-store key, signer organization and validity window.
+- `trust_store.example.json` is a template only; it contains no usable trusted key.
+- `TEST_VECTORS/` contains synthetic fixtures.
+- `.github/workflows/aep-001.yml` runs tests on pushes and pull requests.
 
-- `AEP-001_EVIDENCE_SCHEMA.json`: author input; no verdict/evaluator fields allowed.
-- `AEP-001_EVALUATION_SCHEMA.json`: evaluator output.
-- `AEP-001_SPEC.md`: protocol scope and semantics.
-- `AEP-001_THREAT_MODEL.md`: threat model, including authority/provenance conflation.
-- `AEP-001_EVALUATOR_PSEUDOCODE.md`: deterministic evaluation logic.
-- `evaluator.py`: reference prototype.
-- `TEST_VECTORS/`: evidence, verifier-context and expected-output fixtures.
+## Trust model
 
-## Run locally
+The trust store is supplied separately using `--trusted-keys`. Never trust a public key supplied inside the envelope it is meant to authenticate. Production trust-store provisioning, key ownership, revocation and rotation must occur out-of-band.
 
-```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python evaluator.py --evidence TEST_VECTORS/TV-002.evidence.json --context TEST_VECTORS/TV-002.context.json
+The signature covers canonical UTF-8 JSON for the complete payload. Envelope:
+```json
+{"payload":{"context_id":"...","issued_at":"...Z","expires_at":"...Z","evaluator":{},"artifact":{},"traceability":"...","reproducibility":"...","identity":{}},"signature":{"algorithm":"Ed25519","key_id":"...","value_b64":"..."}}
 ```
 
-## Fixture status
+A trusted key entry binds key ID to an ACTIVE Ed25519 public key and organization. Payload organization must match. Contexts require timezone-aware issue/expiry timestamps and a context ID.
 
-All fixture identifiers, archives, datasets, hashes, instruments, pipeline records and measurements are synthetic. They are behavior tests, not claims about actual MAST, Hubble, JWST, VATT, NASA, ESA, ESO or Vatican Observatory observations.
+## Run
 
-| Vector | Expected verdict | Purpose |
-|---|---|---|
-| TV-001 | PARTIAL | Bounded morphology claim; traceability/reproduction incomplete. |
-| TV-002 | ACCEPT | Synthetic positive control with complete verifier context. Uses a spectroscopy-compatible method label. |
-| TV-003 | REJECT | Independently confirmed artifact/source digest mismatch. |
-| TV-004 | UNDETERMINED | Press-image-only case; no verified instrumental source binding. |
-| TV-005A | ACCEPT | Synthetic independent cross-measurement; explicit standard uncertainties and compatibility calculation. |
-| TV-005B | REJECT | Astronomical FITS evidence is used to support a theological claim. |
+```bash
+python -m pip install -r AEP-001/requirements.txt
+python -m unittest discover -s AEP-001/tests -v
+python AEP-001/evaluator.py --evidence AEP-001/TEST_VECTORS/TV-002.evidence.json --context /secure/context.envelope.json --trusted-keys /secure/trust-store.json
+```
 
-## Critical limitation
+## Synthetic fixture verdicts
 
-The prototype trusts the supplied verifier-context JSON as privileged input. It does **not** authenticate the context's issuer or signature, fetch archive artifacts, parse FITS, verify telescope pipelines, or independently establish organizational control. Therefore fixture ACCEPT results test decision logic only. They do not demonstrate production-grade evidence verification.
+TV-001 PARTIAL; TV-002 ACCEPT; TV-003 REJECT; TV-004 UNDETERMINED; TV-005A ACCEPT; TV-005B REJECT. All identifiers, measurements, archives and hashes are synthetic. They are not observations from MAST, JWST, Hubble, VATT, NASA, ESA, ESO or Specola.
 
-Do not mark v0.3 LOCKED until verifier-context authentication, archive/source adapters, adversarial testing and independent review are implemented and evidenced.
+## Limitations
+
+Ed25519 authenticates that a payload was signed by the private key corresponding to a trusted public key. It does not prove scientific correctness, verifier honesty, archive authenticity, organizational independence, or pipeline validity. The prototype trusts the signer to report independently verified checks. Production use requires trust-store governance, signer controls, revocation, audit logging, replay controls across deployments, archive adapters and independent review.
+
+An ACCEPT is prohibited without a valid signed context. No telescope-level verification is implemented. This protocol remains CANDIDATE.
