@@ -1,0 +1,16 @@
+{
+  "evaluator": {
+    "entity_id": "fixture-evaluator",
+    "organization_id": "Independent Test Lab"
+  },
+  "artifact": {
+    "integrity": "VERIFIED",
+    "source_binding": "VERIFIED"
+  },
+  "traceability": "VERIFIED",
+  "reproducibility": "VERIFIED",
+  "identity": {
+    "crypto_distinct": true,
+    "organizational_independence": "INDEPENDENT"
+  }
+}
