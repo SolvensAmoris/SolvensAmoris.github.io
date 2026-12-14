@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://solvensamoris.github.io/AEP-001/AEP-001_EVALUATION_SCHEMA.json",
+  "title": "AEP-001 Evaluation Result",
+  "description": "Evaluator-produced output. This schema is not accepted as author evidence input.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "evaluation_validity", "claim_verdict", "checks", "reasons", "evaluator"],
+  "properties": {
+    "schema_version": { "const": "0.3" },
+    "record_id": { "type": "string", "minLength": 1 },
+    "evaluation_validity": { "enum": ["VALID", "INVALID", "INCOMPLETE"] },
+    "claim_verdict": { "enum": ["ACCEPT", "PARTIAL", "REJECT", "UNDETERMINED", "INCOMPLETE"] },
+    "checks": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input_schema", "artifact_integrity", "source_binding", "traceability", "reproducibility", "claim_domain", "independence"],
+      "properties": {
+        "input_schema": { "enum": ["PASS", "FAIL"] },
+        "artifact_integrity": { "enum": ["VERIFIED", "MISMATCH", "UNVERIFIED", "NOT_APPLICABLE"] },
+        "source_binding": { "enum": ["VERIFIED", "UNVERIFIED", "MISMATCH"] },
+        "traceability": { "enum": ["VERIFIED", "PARTIAL", "UNVERIFIED", "FAILED"] },
+        "reproducibility": { "enum": ["VERIFIED", "FAILED", "UNVERIFIED", "NOT_ATTEMPTED"] },
+        "claim_domain": { "enum": ["IN_SCOPE", "OUT_OF_SCOPE", "MIXED", "UNDETERMINED"] },
+        "independence": { "enum": ["INDEPENDENT", "SAME_ORGANIZATION", "UNKNOWN", "NOT_REQUIRED"] }
+      }
+    },
+    "reasons": { "type": "array", "items": { "type": "string" } },
+    "evaluator": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entity_id", "organization_id", "software_version"],
+      "properties": {
+        "entity_id": { "type": "string", "minLength": 1 },
+        "organization_id": { "type": "string", "minLength": 1 },
+        "software_version": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
