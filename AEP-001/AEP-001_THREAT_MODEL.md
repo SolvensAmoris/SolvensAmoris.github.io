@@ -16,7 +16,7 @@
 | T-09 | Method mismatch | Measurement method cannot support the claimed measurand (e.g. imaging presented as spectroscopy without a justified estimation method). | Require method-specific claim scope and supporting artifacts. |
 | T-10 | Tolerance laundering | Author selects permissive tolerance or evaluator combines uncertainty intervals incorrectly. | Require explicit semantics, units, comparison rule, and independent acceptance criterion. |
 | T-11 | Representation reification | Press image, color mapping or processed visualization is described as raw physical state. | Preserve transformation metadata and bound claims to what the data and processing support. |
-| T-12 | Missing-source overclaim | Inaccessible archive or missing file is called a hash mismatch or proof of fabrication. | Missing/unavailable => UNVERIFIED or UNDETERMINED; mismatch only after a real comparison. |
+| T-12 | Missing-source overclaim | Inaccessible archive or missing file is called a hash mismatch or proof of fabrication. | Missing/unavailable => UNVERIFIED or UNDETERMINED; mismatch only after a real comparison. |\n| T-13 | Verifier-context forgery | Attacker alters verification outcomes or supplies a self-signed context/key. | Detached Ed25519 signature; key resolved only from separately provisioned trust store; signer organization binding. |\n| T-14 | Stale/revoked verifier context | A valid old context is replayed after expiry or key revocation. | Enforce validity window and active key status; production still needs durable replay/audit controls and revocation distribution. |
 
 ## T-04 / T-05 boundary
 
@@ -28,7 +28,7 @@ AEP-001 evaluates the relation between a particular claim and the evidence submi
 
 - Author-supplied Evidence Record: untrusted input.
 - Archive and instrument artifacts: external sources requiring source binding.
-- Verifier Context: privileged input; must be authenticated and attributable.
+- Verifier Context: privileged input; must be authenticated and attributable using a detached signature and out-of-band trust store. A valid signature authenticates origin/integrity of the context payload, not the truth of its contents.
 - Evaluator implementation: must be versioned, tested and independently reviewed.
 - Evaluator identity: must be distinguished from author identity and organization.
 - Public image/press statement: a representation or publication, not a substitute for raw data.
