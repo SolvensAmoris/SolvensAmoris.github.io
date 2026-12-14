@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-005B",
+  "author": {
+    "entity_id": "fixture-author",
+    "organization_id": "Synthetic Test Observatory",
+    "key_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "archive": "fixture://synthetic-archive",
+    "dataset_id": "SYNTHETIC-TV-005B",
+    "instrument": "Synthetic Instrument",
+    "artifact": {
+      "filename": "TV-005B.fits",
+      "media_type": "application/fits",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "traceability": {
+    "pipeline": "synthetic-pipeline",
+    "version": "1.0.0",
+    "commit": "fixture-commit",
+    "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calibration_refs": [
+      "fixture://calibration/1"
+    ],
+    "execution_log_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "claim": {
+    "text": "The Big Bang is divine creation, as confirmed by this observatory FITS file.",
+    "domain": "theology",
+    "subject_id": "SYNTH-COSMOLOGY-01",
+    "measurand": "divine-creation",
+    "method": "astronomical observation",
+    "value": 1,
+    "unit": "proposition",
+    "scope": "Invalid inference from astronomical observation to theological proposition."
+  },
+  "reproducibility": {
+    "status": "SUCCEEDED",
+    "report_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}
