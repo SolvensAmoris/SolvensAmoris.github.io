@@ -22,10 +22,19 @@ EVALUATE(record, verifier_context, evaluator_identity):
               claim_verdict=INCOMPLETE,
               reason=INPUT_SCHEMA_FAILURE
 
-  2. Reject author-supplied evaluator fields or verdicts.
+  2. Authenticate the privileged Verifier Context BEFORE evaluation.
+     Verify detached Ed25519 signature over canonical payload bytes.
+     Resolve key_id only from an out-of-band trust store.
+     Require ACTIVE key, matching signer/evaluator organization,
+     timezone-aware issued_at/expires_at, and non-expired context_id.
+     Missing, revoked, unknown, expired or invalid signature =>
+     evaluation_validity=INCOMPLETE; claim_verdict=INCOMPLETE.
+     The context's own public key is never a trust anchor.
+
+  3. Reject author-supplied evaluator fields or verdicts.
      (The strict input schema already forbids unknown properties.)
 
-  3. Resolve artifact bytes independently.
+  4. Resolve artifact bytes independently.
      If bytes unavailable:
        artifact_integrity=UNVERIFIED
      Else compute SHA-256(bytes).
@@ -34,34 +43,34 @@ EVALUATE(record, verifier_context, evaluator_identity):
        Else:
          artifact_integrity=VERIFIED
 
-  4. Verify that the artifact is bound to the declared archive
+  5. Verify that the artifact is bound to the declared archive
      dataset/instrument using an authoritative source receipt.
      A matching hash alone proves byte integrity, not origin.
      Missing receipt => source_binding=UNVERIFIED.
 
-  5. Verify pipeline identity/version, configuration, calibration
+  6. Verify pipeline identity/version, configuration, calibration
      references, and execution log against retained artifacts.
      Missing components => PARTIAL or UNVERIFIED.
      Contradiction => FAILED.
 
-  6. Verify reproduction from retained inputs and environment.
+  7. Verify reproduction from retained inputs and environment.
      A status string supplied by the author is not proof.
      No independent run => UNVERIFIED.
 
-  7. Check claim-domain fit.
+  8. Check claim-domain fit.
      If the evidence is astronomical but the claim is theological,
      metaphysical, or otherwise not operationally measurable by
      the submitted method, mark OUT_OF_SCOPE.
      Do not use keyword-only detection as the decision rule.
      Split separable claims; do not let one dataset validate all.
 
-  8. Check identity and independence.
+  9. Check identity and independence.
      Different key fingerprints establish cryptographic distinction
      only. They do not establish organizational independence.
      Same organization => SAME_ORGANIZATION.
      Unknown ownership/control => UNKNOWN.
 
-  9. If any verified artifact/source contradiction exists:
+  10. If any verified artifact/source contradiction exists:
        claim_verdict=REJECT
      Else if claim is OUT_OF_SCOPE:
        claim_verdict=REJECT
@@ -79,7 +88,7 @@ EVALUATE(record, verifier_context, evaluator_identity):
      assumptions are explicit. Never add tolerances blindly.
      A second source is not independent merely because its key differs.
 
- 11. Emit an Evaluation Result. Never modify the Evidence Record.
+ 12. Emit an Evaluation Result. Never modify the Evidence Record.
 ```
 
 ## Verdict semantics
