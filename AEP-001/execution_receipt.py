@@ -14,6 +14,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from jsonschema import Draft202012Validator
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from verifier_context import canonical_bytes
@@ -43,6 +44,10 @@ def verify_execution_receipt(envelope, executor_trust, context_envelope,
                              expected_source_commit: str, now=None):
     if set(envelope) != {"payload", "signature"}:
         raise ValueError("Malformed execution receipt envelope.")
+    schema = json.loads((Path(__file__).resolve().parent / "EXECUTION_RECEIPT_SCHEMA.json").read_text(encoding="utf-8"))
+    schema_errors = list(Draft202012Validator(schema).iter_errors(envelope))
+    if schema_errors:
+        raise ValueError("Execution receipt schema validation failed: " + "; ".join(e.message for e in schema_errors))
     payload, sig = envelope["payload"], envelope["signature"]
     if sig.get("algorithm") != "Ed25519":
         raise ValueError("Unsupported execution receipt signature algorithm.")
