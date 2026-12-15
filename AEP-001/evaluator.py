@@ -5,9 +5,10 @@ import argparse, json, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
 from verifier_context import verify_envelope
+from replay_store import consume_context
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "0.3.1-prototype"
+VERSION = "0.3.2-prototype"
 
 def load(path):
     with open(path, "r", encoding="utf-8") as f:
@@ -82,16 +83,21 @@ def main():
     ap.add_argument("--evidence",required=True)
     ap.add_argument("--context",required=True,help="Detached signed context envelope.")
     ap.add_argument("--trusted-keys",required=True,help="Out-of-band trust store; never accept keys embedded in context.")
+    ap.add_argument("--replay-db",required=True,help="Durable SQLite replay ledger shared by all evaluator instances in this trust domain.")
     ap.add_argument("--output")
     args=ap.parse_args()
     try:
         envelope=load(args.context); trust=load(args.trusted_keys)
         ctx=verify_envelope(envelope,trust)
+        # Consume only after cryptographic and temporal authentication. The
+        # unique context_id insert is atomic and fails closed on replay.
+        consume_context(ctx["context_id"], envelope["signature"]["key_id"],
+                        envelope["signature"]["value_b64"], args.replay_db)
         record=load(args.evidence)
         result=evaluate(record,ctx)
     except Exception as exc:
         print(json.dumps({"evaluation_validity":"INCOMPLETE","claim_verdict":"INCOMPLETE",
-          "reason":"VERIFIER_CONTEXT_AUTHENTICATION_FAILED","detail":str(exc)},indent=2),file=sys.stderr)
+          "reason":"VERIFIER_CONTEXT_AUTHENTICATION_OR_REPLAY_GUARD_FAILED","detail":str(exc)},indent=2),file=sys.stderr)
         return 2
     errors=validate(result,load(ROOT/"AEP-001_EVALUATION_SCHEMA.json"))
     if errors:
