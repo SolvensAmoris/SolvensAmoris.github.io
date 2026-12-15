@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-005B",
+  "evaluation_validity": "VALID",
+  "claim_verdict": "REJECT",
+  "checks": {
+    "input_schema": "PASS",
+    "artifact_integrity": "VERIFIED",
+    "source_binding": "VERIFIED",
+    "traceability": "VERIFIED",
+    "reproducibility": "VERIFIED",
+    "claim_domain": "OUT_OF_SCOPE",
+    "independence": "INDEPENDENT"
+  },
+  "reasons": [
+    "Submitted astronomical evidence cannot establish a non-astronomical claim domain."
+  ],
+  "evaluator": {
+    "entity_id": "fixture-evaluator",
+    "organization_id": "Independent Test Lab",
+    "software_version": "0.3.0-prototype"
+  }
+}

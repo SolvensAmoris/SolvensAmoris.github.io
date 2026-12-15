@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://solvensamoris.github.io/AEP-001/EXECUTION_RECEIPT_SCHEMA.json",
+  "title": "AEP-001 Detached Execution Receipt",
+  "description": "Signed runner assertion binding one execution to exact source, evidence, context and output bytes. It is not proof of runner honesty or scientific truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["payload", "signature"],
+  "properties": {
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "receipt_id", "executor", "execution", "subjects"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "receipt_id": {"type": "string", "minLength": 1},
+        "executor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entity_id", "organization_id"],
+          "properties": {
+            "entity_id": {"type": "string", "minLength": 1},
+            "organization_id": {"type": "string", "minLength": 1}
+          }
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["runner_id", "workflow_ref", "run_id", "run_attempt", "started_at", "completed_at", "exit_code"],
+          "properties": {
+            "runner_id": {"type": "string", "minLength": 1},
+            "workflow_ref": {"type": "string", "minLength": 1},
+            "run_id": {"type": "string", "minLength": 1},
+            "run_attempt": {"type": "integer", "minimum": 1},
+            "started_at": {"type": "string", "format": "date-time"},
+            "completed_at": {"type": "string", "format": "date-time"},
+            "exit_code": {"const": 0}
+          }
+        },
+        "subjects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_commit", "evidence_sha256", "context_envelope_sha256", "evaluation_output_sha256"],
+          "properties": {
+            "source_commit": {"type": "string", "pattern": "^[A-Fa-f0-9]{40,64}$"},
+            "evidence_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+            "context_envelope_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+            "evaluation_output_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+          }
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "key_id", "value_b64"],
+      "properties": {
+        "algorithm": {"const": "Ed25519"},
+        "key_id": {"type": "string", "minLength": 1},
+        "value_b64": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

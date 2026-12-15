@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://solvensamoris.github.io/AEP-001/AEP-001_EVIDENCE_SCHEMA.json",
+  "title": "AEP-001 Evidence Record",
+  "description": "Author-supplied evidence input. Evaluation verdicts and evaluator attestations are forbidden in this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "author", "provenance", "traceability", "claim", "reproducibility"],
+  "properties": {
+    "schema_version": { "const": "0.3" },
+    "record_id": { "type": "string", "minLength": 1 },
+    "author": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entity_id", "organization_id"],
+      "properties": {
+        "entity_id": { "type": "string", "minLength": 1 },
+        "organization_id": { "type": "string", "minLength": 1 },
+        "key_fingerprint": { "type": "string", "pattern": "^[A-Fa-f0-9]{40,128}$" }
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["archive", "dataset_id", "instrument", "artifact"],
+      "properties": {
+        "archive": { "type": "string", "minLength": 1 },
+        "dataset_id": { "type": "string", "minLength": 1 },
+        "instrument": { "type": "string", "minLength": 1 },
+        "artifact": {
+          "type": "object", "additionalProperties": false,
+          "required": ["filename", "media_type", "sha256"],
+          "properties": {
+            "filename": { "type": "string", "minLength": 1 },
+            "media_type": { "type": "string", "minLength": 1 },
+            "sha256": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" }
+          }
+        }
+      }
+    },
+    "traceability": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pipeline", "version"],
+      "properties": {
+        "pipeline": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string" },
+        "config_sha256": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" },
+        "calibration_refs": { "type": "array", "items": { "type": "string" } },
+        "execution_log_sha256": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" }
+      }
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["text", "domain", "subject_id", "measurand", "method", "value", "unit", "scope"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "domain": { "type": "string", "minLength": 1 },
+        "subject_id": { "type": "string", "minLength": 1 },
+        "measurand": { "type": "string", "minLength": 1 },
+        "method": { "type": "string", "minLength": 1 },
+        "value": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1 },
+        "uncertainty": { "type": "number", "minimum": 0 },
+        "scope": { "type": "string", "minLength": 1 },
+        "excluded_inferences": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "reproducibility": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["NOT_ATTEMPTED", "REPORTED", "SUCCEEDED", "FAILED"] },
+        "report_sha256": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" }
+      }
+    },
+    "corroboration": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["record_id", "organization_id", "subject_id", "measurand", "method", "value", "unit"],
+        "properties": {
+          "record_id": { "type": "string", "minLength": 1 },
+          "organization_id": { "type": "string", "minLength": 1 },
+          "subject_id": { "type": "string", "minLength": 1 },
+          "measurand": { "type": "string", "minLength": 1 },
+          "method": { "type": "string", "minLength": 1 },
+          "value": { "type": "number" },
+          "uncertainty": { "type": "number", "minimum": 0 },
+          "unit": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

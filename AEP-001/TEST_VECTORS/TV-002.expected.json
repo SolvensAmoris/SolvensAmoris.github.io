@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-002",
+  "evaluation_validity": "VALID",
+  "claim_verdict": "ACCEPT",
+  "checks": {
+    "input_schema": "PASS",
+    "artifact_integrity": "VERIFIED",
+    "source_binding": "VERIFIED",
+    "traceability": "VERIFIED",
+    "reproducibility": "VERIFIED",
+    "claim_domain": "IN_SCOPE",
+    "independence": "INDEPENDENT"
+  },
+  "reasons": [
+    "All prototype-required checks passed in the supplied verifier context."
+  ],
+  "evaluator": {
+    "entity_id": "fixture-evaluator",
+    "organization_id": "Independent Test Lab",
+    "software_version": "0.3.0-prototype"
+  }
+}

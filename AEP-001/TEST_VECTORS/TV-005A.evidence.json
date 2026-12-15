@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-005A",
+  "author": {
+    "entity_id": "fixture-author",
+    "organization_id": "Synthetic Test Observatory",
+    "key_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "archive": "fixture://synthetic-archive",
+    "dataset_id": "SYNTHETIC-TV-005A",
+    "instrument": "Synthetic Instrument",
+    "artifact": {
+      "filename": "TV-005A.fits",
+      "media_type": "application/fits",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "traceability": {
+    "pipeline": "synthetic-pipeline",
+    "version": "1.0.0",
+    "commit": "fixture-commit",
+    "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calibration_refs": [
+      "fixture://calibration/1"
+    ],
+    "execution_log_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "claim": {
+    "text": "Two independent synthetic observatories report compatible redshift measurements.",
+    "domain": "astronomy",
+    "subject_id": "SYNTH-GALAXY-05",
+    "measurand": "redshift",
+    "method": "synthetic spectroscopy",
+    "value": 0.034,
+    "uncertainty": 0.001,
+    "unit": "dimensionless",
+    "scope": "Cross-measurement compatibility demonstration."
+  },
+  "reproducibility": {
+    "status": "SUCCEEDED",
+    "report_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "corroboration": [
+    {
+      "record_id": "TV-005A-SECONDARY",
+      "organization_id": "Synthetic Independent Observatory B",
+      "subject_id": "SYNTH-GALAXY-05",
+      "measurand": "redshift",
+      "method": "synthetic spectroscopy",
+      "value": 0.035,
+      "uncertainty": 0.002,
+      "unit": "dimensionless"
+    }
+  ]
+}

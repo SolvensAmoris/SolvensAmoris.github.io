@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-003",
+  "evaluation_validity": "VALID",
+  "claim_verdict": "REJECT",
+  "checks": {
+    "input_schema": "PASS",
+    "artifact_integrity": "MISMATCH",
+    "source_binding": "MISMATCH",
+    "traceability": "VERIFIED",
+    "reproducibility": "VERIFIED",
+    "claim_domain": "IN_SCOPE",
+    "independence": "INDEPENDENT"
+  },
+  "reasons": [
+    "A verified artifact/source comparison produced a mismatch."
+  ],
+  "evaluator": {
+    "entity_id": "fixture-evaluator",
+    "organization_id": "Independent Test Lab",
+    "software_version": "0.3.0-prototype"
+  }
+}

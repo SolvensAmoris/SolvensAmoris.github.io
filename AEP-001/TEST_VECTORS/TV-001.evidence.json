@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.3",
+  "record_id": "TV-001",
+  "author": {
+    "entity_id": "fixture-author",
+    "organization_id": "Synthetic Test Observatory",
+    "key_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "archive": "fixture://synthetic-archive",
+    "dataset_id": "SYNTHETIC-TV-001",
+    "instrument": "Synthetic Instrument",
+    "artifact": {
+      "filename": "TV-001.fits",
+      "media_type": "application/fits",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "traceability": {
+    "pipeline": "synthetic-pipeline",
+    "version": "1.0.0",
+    "commit": "fixture-commit",
+    "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calibration_refs": [
+      "fixture://calibration/1"
+    ],
+    "execution_log_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "claim": {
+    "text": "Synthetic compact galaxy group morphology is consistent with interaction.",
+    "domain": "astronomy",
+    "subject_id": "SYNTH-GROUP-01",
+    "measurand": "morphology",
+    "method": "synthetic imaging analysis",
+    "value": 1,
+    "unit": "classification-index",
+    "scope": "Morphological classification only; no physical color inference.",
+    "excluded_inferences": [
+      "physical visible color"
+    ]
+  },
+  "reproducibility": {
+    "status": "NOT_ATTEMPTED",
+    "report_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}
