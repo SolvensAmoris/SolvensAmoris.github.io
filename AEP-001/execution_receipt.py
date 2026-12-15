@@ -47,6 +47,10 @@ def verify_execution_receipt(envelope, executor_trust, context_envelope,
     if sig.get("algorithm") != "Ed25519":
         raise ValueError("Unsupported execution receipt signature algorithm.")
     key_id = sig.get("key_id")
+    context_sig = context_envelope.get("signature", {})
+    context_payload = context_envelope.get("payload", {})
+    if key_id == context_sig.get("key_id"):
+        raise ValueError("Execution receipt key must differ from context-signing key.")
     entry = executor_trust.get("executors", {}).get(key_id)
     if not entry or entry.get("status") != "ACTIVE":
         raise ValueError("Execution receipt key is not trusted and active.")
@@ -56,10 +60,6 @@ def verify_execution_receipt(envelope, executor_trust, context_envelope,
             entry.get("organization_id") != executor.get("organization_id")):
         raise ValueError("Execution receipt signer identity mismatch.")
 
-    context_sig = context_envelope.get("signature", {})
-    context_payload = context_envelope.get("payload", {})
-    if key_id == context_sig.get("key_id"):
-        raise ValueError("Execution receipt key must differ from context-signing key.")
     if (executor.get("entity_id") == context_payload.get("evaluator", {}).get("entity_id") or
             executor.get("organization_id") == context_payload.get("evaluator", {}).get("organization_id")):
         raise ValueError("Execution authority must be distinct from evaluator identity and organization.")
