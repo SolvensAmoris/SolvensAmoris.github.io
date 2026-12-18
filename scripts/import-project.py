@@ -10,11 +10,14 @@ EXCLUDED = {".git", "node_modules", ".vercel", ".next", "dist", "build",
 SECRET_NAMES = {".env", ".env.local", ".env.production", ".npmrc",
                 ".pypirc", "id_rsa", "id_ed25519", "credentials", "secrets.json"}
 SECRET_SUFFIX = re.compile(r".*\.(pem|key|p12|pfx)$", re.I)
-SECRET_ASSIGNMENT = re.compile(
-    rb"(?:SECRET|TOKEN|PASSWORD|API[_-]?KEY|PRIVATE[_-]?KEY)\w*\s*[:=]\s*[\"']([^\\"'\r\n]{16,})[\"']",
+LITERAL_ASSIGNMENT = re.compile(
+    rb'\b(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:\r?\n\s*)?["\']([^"\'\r\n]{20,})["\']',
     re.I,
 )
-PRIVATE_KEY_MARKER = b"-----BEGIN "
+SENSITIVE_NAME = re.compile(
+    r'(secret|password|api[_-]?key|private[_-]?key|(?:access|refresh|auth|bearer)[_-]?token)',
+    re.I,
+)
 
 
 def is_excluded(name):
@@ -23,6 +26,16 @@ def is_excluded(name):
     base = p.name.lower()
     return (bool(parts & EXCLUDED) or base in SECRET_NAMES
             or bool(SECRET_SUFFIX.fullmatch(base)) or base.startswith(".env."))
+
+
+def has_likely_credential(data):
+    if b"-----BEGIN " in data:
+        return True
+    for match in LITERAL_ASSIGNMENT.finditer(data):
+        variable = match.group(1).decode("ascii", "ignore")
+        if SENSITIVE_NAME.search(variable):
+            return True
+    return False
 
 
 def main():
@@ -38,7 +51,7 @@ def main():
     dest = (root / dest_arg).resolve()
     if root not in dest.parents:
         raise SystemExit("TARGET_DIR escapes the repository")
-    if dest.exists() and any(dest.iterdir()):
+    if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
         raise SystemExit("TARGET_DIR must be empty or absent")
 
     included, skipped, secret_hits = [], [], []
@@ -55,7 +68,7 @@ def main():
             if info.is_dir():
                 continue
             data = zf.read(info)
-            if PRIVATE_KEY_MARKER in data or SECRET_ASSIGNMENT.search(data):
+            if has_likely_credential(data):
                 secret_hits.append(name)
             included.append((info, data))
 
@@ -63,7 +76,7 @@ def main():
         print("POSSIBLE EMBEDDED CREDENTIALS DETECTED; import blocked.")
         for name in secret_hits:
             print("REVIEW REQUIRED:", name)
-        raise SystemExit("Remove/rotate credentials and rerun the scan.")
+        raise SystemExit("Rotate/revoke credentials, remove them from source, and rerun.")
     if not included:
         raise SystemExit("No importable files remain")
 
