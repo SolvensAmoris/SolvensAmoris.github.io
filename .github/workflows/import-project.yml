@@ -1,0 +1,66 @@
+name: Import project archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive_url:
+        description: 'HTTPS URL of a public GitHub Release ZIP asset'
+        required: true
+        type: string
+      target_dir:
+        description: 'Repository-relative destination directory'
+        required: true
+        default: 'imports/project'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: import-project
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Validate URL and download archive
+        env:
+          ARCHIVE_URL: ${{ inputs.archive_url }}
+        run: |
+          python - <<'PY'
+          import os
+          from urllib.parse import urlparse
+          u = urlparse(os.environ['ARCHIVE_URL'])
+          if u.scheme != 'https' or u.hostname != 'github.com' or '/releases/download/' not in u.path:
+              raise SystemExit('Use a public GitHub Release asset URL')
+          PY
+          curl --fail --location --retry 3 "$ARCHIVE_URL" --output "$RUNNER_TEMP/project.zip"
+
+      - name: Safely extract archive
+        env:
+          TARGET_DIR: ${{ inputs.target_dir }}
+        run: python scripts/import-project.py "$RUNNER_TEMP/project.zip" "$TARGET_DIR"
+
+      - name: Commit and open draft pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_DIR: ${{ inputs.target_dir }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          branch="import/archive-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add -- "$TARGET_DIR"
+          git diff --cached --quiet && { echo 'No changes to import'; exit 1; }
+          git commit -m 'chore(import): add project archive'
+          git push --set-upstream origin "$branch"
+          gh pr create --draft --base "$DEFAULT_BRANCH" --head "$branch" --title 'chore(import): add project archive' --body "Automated import to $TARGET_DIR. Review the full diff and run project-specific checks before merging. Exclusions are heuristic and do not replace security review."
