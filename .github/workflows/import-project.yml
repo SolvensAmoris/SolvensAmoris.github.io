@@ -10,7 +10,7 @@ on:
       target_dir:
         description: 'Repository-relative destination directory'
         required: true
-        default: 'imports/project'
+        default: 'nevermore'
         type: string
 
 permissions:
@@ -63,4 +63,4 @@ jobs:
           git diff --cached --quiet && { echo 'No changes to import'; exit 1; }
           git commit -m 'chore(import): add project archive'
           git push --set-upstream origin "$branch"
-          gh pr create --draft --base "$DEFAULT_BRANCH" --head "$branch" --title 'chore(import): add project archive' --body "Automated import to $TARGET_DIR. Review the full diff and run project-specific checks before merging. Exclusions are heuristic and do not replace security review."
+          gh pr create --draft --base "$DEFAULT_BRANCH" --head "$branch" --title 'chore(import): add project archive' --body "Automated import to $TARGET_DIR. Review the full diff and run project-specific checks before merging. Credential scanning uses heuristics and does not replace security review."

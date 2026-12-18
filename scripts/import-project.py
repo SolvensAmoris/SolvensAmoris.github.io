@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safely extract a project ZIP into a repository-relative destination."""
+"""Safely extract a project ZIP; reject likely embedded credentials."""
 import re
 import sys
 import zipfile
@@ -10,12 +10,20 @@ EXCLUDED = {".git", "node_modules", ".vercel", ".next", "dist", "build",
 SECRET_NAMES = {".env", ".env.local", ".env.production", ".npmrc",
                 ".pypirc", "id_rsa", "id_ed25519", "credentials", "secrets.json"}
 SECRET_SUFFIX = re.compile(r".*\.(pem|key|p12|pfx)$", re.I)
+SECRET_ASSIGNMENT = re.compile(
+    rb"(?:SECRET|TOKEN|PASSWORD|API[_-]?KEY|PRIVATE[_-]?KEY)\w*\s*[:=]\s*[\"']([^\\"'\r\n]{16,})[\"']",
+    re.I,
+)
+PRIVATE_KEY_MARKER = b"-----BEGIN "
+
 
 def is_excluded(name):
     p = PurePosixPath(name)
     parts = {part.lower() for part in p.parts}
     base = p.name.lower()
-    return bool(parts & EXCLUDED) or base in SECRET_NAMES or bool(SECRET_SUFFIX.fullmatch(base)) or base.startswith(".env.")
+    return (bool(parts & EXCLUDED) or base in SECRET_NAMES
+            or bool(SECRET_SUFFIX.fullmatch(base)) or base.startswith(".env."))
+
 
 def main():
     if len(sys.argv) != 3:
@@ -33,7 +41,7 @@ def main():
     if dest.exists() and any(dest.iterdir()):
         raise SystemExit("TARGET_DIR must be empty or absent")
 
-    included, skipped = [], []
+    included, skipped, secret_hits = [], [], []
     with zipfile.ZipFile(archive) as zf:
         for info in zf.infolist():
             name = info.filename.replace("\\", "/")
@@ -43,23 +51,37 @@ def main():
                 raise SystemExit("Unsafe archive entry rejected: " + name)
             if is_excluded(name):
                 skipped.append(name)
-            elif not info.is_dir():
-                included.append(info)
-        if not included:
-            raise SystemExit("No importable files remain")
-        dest.mkdir(parents=True, exist_ok=True)
-        for info in included:
-            p = PurePosixPath(info.filename.replace("\\", "/"))
-            out = (dest / Path(*p.parts)).resolve()
-            if dest != out and dest not in out.parents:
-                raise SystemExit("Path traversal rejected: " + info.filename)
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(zf.read(info))
+                continue
+            if info.is_dir():
+                continue
+            data = zf.read(info)
+            if PRIVATE_KEY_MARKER in data or SECRET_ASSIGNMENT.search(data):
+                secret_hits.append(name)
+            included.append((info, data))
+
+    if secret_hits:
+        print("POSSIBLE EMBEDDED CREDENTIALS DETECTED; import blocked.")
+        for name in secret_hits:
+            print("REVIEW REQUIRED:", name)
+        raise SystemExit("Remove/rotate credentials and rerun the scan.")
+    if not included:
+        raise SystemExit("No importable files remain")
+
+    dest.mkdir(parents=True, exist_ok=True)
+    for info, data in included:
+        p = PurePosixPath(info.filename.replace("\\", "/"))
+        out = (dest / Path(*p.parts)).resolve()
+        if dest != out and dest not in out.parents:
+            raise SystemExit("Path traversal rejected: " + info.filename)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
+
     print("Imported files:", len(included))
     print("Excluded entries:", len(skipped))
     for name in skipped[:40]:
         print("EXCLUDED:", name)
-    print("Review the resulting diff for secrets and sensitive data.")
+    print("Credential heuristic scan passed; human review is still required.")
+
 
 if __name__ == "__main__":
     main()
